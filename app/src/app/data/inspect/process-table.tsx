@@ -6,6 +6,7 @@ import { ReferenceRef } from "@lxcat/schema/reference";
 import {
   ActionIcon,
   Box,
+  Checkbox,
   Group,
   HoverCard,
   List,
@@ -15,7 +16,7 @@ import {
   Tooltip,
 } from "@mantine/core";
 import { IconEye, IconEyeClosed, IconSearch } from "@tabler/icons-react";
-import { DataTable } from "mantine-datatable";
+import { DataTable, type DataTableColumn } from "mantine-datatable";
 import { useMemo, useState } from "react";
 import { PAGE_SIZE } from "../../../cs/constants";
 import { reactionAsLatex } from "../../../cs/reaction";
@@ -36,6 +37,8 @@ export type ProcessTableProps = {
   colorMap: Map<string, string>;
   selected: Array<DenormalizedProcess>;
   onChangeSelected: (selected: Array<DenormalizedProcess>) => void;
+  /** False for a group without a plot, whose selection is inert. */
+  selectable?: boolean;
 };
 
 const renderReferences = (
@@ -117,8 +120,14 @@ const Expanded = ({ info }: { info: ExpandableInfo }) => (
 );
 
 export const ProcessTable = (
-  { processes, referenceMarkers, colorMap, selected, onChangeSelected }:
-    ProcessTableProps,
+  {
+    processes,
+    referenceMarkers,
+    colorMap,
+    selected,
+    onChangeSelected,
+    selectable = true,
+  }: ProcessTableProps,
 ) => {
   const [selectedTags, setSelectedTags] = useState<Array<string>>([]);
   const [expanded, setExpanded] = useState<Array<string>>([]);
@@ -143,16 +152,152 @@ export const ProcessTable = (
 
   // The header checkbox is about all the selectable records that match the
   // filters, not only the ones on the current page.
-  const selectable = useMemo(
+  const selectableProcesses = useMemo(
     () => records.filter(isPlottable),
     [records],
   );
 
   const nrSelected = useMemo(() => {
     const selectedKeys = new Set(selected.map(({ info: { _key } }) => _key));
-    return selectable.filter(({ info: { _key } }) => selectedKeys.has(_key))
+    return selectableProcesses
+      .filter(({ info: { _key } }) => selectedKeys.has(_key))
       .length;
-  }, [selectable, selected]);
+  }, [selectableProcesses, selected]);
+
+  const isSelected = ({ info: { _key } }: DenormalizedProcess) =>
+    selected.some(({ info: { _key: key } }) => key === _key);
+
+  const toggleRecord = (record: DenormalizedProcess) =>
+    onChangeSelected(
+      isSelected(record)
+        ? selected.filter(({ info: { _key } }) => _key !== record.info._key)
+        : [...selected, record],
+    );
+
+  // The selection column, left out for a group without a plot, whose
+  // selection is inert.
+  const selectColumn: DataTableColumn<DenormalizedProcess> = {
+    accessor: "select",
+    title: (
+      <Checkbox
+        aria-label="Select all records"
+        checked={selectableProcesses.length > 0
+          && nrSelected === selectableProcesses.length}
+        indeterminate={nrSelected > 0
+          && nrSelected < selectableProcesses.length}
+        onChange={() =>
+          onChangeSelected(
+            toggleAll(processes, selectableProcesses, selected),
+          )}
+      />
+    ),
+    // Room for the 20px checkbox plus the cell padding and the column
+    // border; mantine-datatable's built-in selector column is 44px too.
+    width: 44,
+    textAlign: "center",
+    render: (record) => {
+      const plottable = isPlottable(record);
+      const checkbox = (
+        <Checkbox
+          aria-label="Select process"
+          checked={isSelected(record)}
+          disabled={!plottable}
+          color={colorMap.get(record.info._key)}
+          className={plottable
+            ? classes.checkbox
+            : classes.checkboxDisabled}
+          onChange={() => toggleRecord(record)}
+        />
+      );
+      return plottable
+        ? checkbox
+        : (
+          <Tooltip
+            position="right"
+            label="Expression data cannot be plotted yet"
+          >
+            {checkbox}
+          </Tooltip>
+        );
+    },
+  };
+
+  const columns: Array<DataTableColumn<DenormalizedProcess>> = [
+    ...(selectable ? [selectColumn] : []),
+    {
+      accessor: "reaction",
+      render: (record) => <Latex>{reactionAsLatex(record.reaction)}</Latex>,
+    },
+    {
+      accessor: "data",
+      title: "Data",
+      width: 120,
+      render: ({ info: { data } }) => (
+        <Text size="sm">{dataTypeLabels[data.type] ?? data.type}</Text>
+      ),
+    },
+    {
+      accessor: "type",
+      title: "Type",
+      render: ({ reaction }) => reaction.typeTags.join(", "),
+      filter: (
+        <MultiSelect
+          label="Type tags"
+          description="Show all processes that are of one of the selected types"
+          data={availableTags}
+          value={selectedTags}
+          onChange={(tags) => {
+            setSelectedTags(tags);
+            setPage(1);
+          }}
+          leftSection={<IconSearch size={16} />}
+          clearable
+          searchable
+        />
+      ),
+      filtering: true,
+    },
+    {
+      accessor: "database",
+      title: "Database",
+      render: ({ info: { isPartOf } }) => isPartOf[0].contributor.name,
+    },
+    {
+      accessor: "set",
+      title: "Set",
+      render: ({ info: { isPartOf } }) => isPartOf[0].name,
+    },
+    {
+      accessor: "reference",
+      title: "Source",
+      render: ({ info: { references } }) =>
+        renderReferences(references ?? [], referenceMarkers),
+    },
+    {
+      accessor: "actions",
+      textAlign: "center",
+      width: 80,
+      render: ({ info }) => {
+        if (expandableInfo(info) !== undefined) {
+          return expanded.includes(info._key)
+            ? (
+              <Tooltip label="Hide details">
+                <ActionIcon size="sm" variant="subtle">
+                  <IconEyeClosed size={20} />
+                </ActionIcon>
+              </Tooltip>
+            )
+            : (
+              <Tooltip label="Show details">
+                <ActionIcon size="sm" variant="subtle">
+                  <IconEye size={20} />
+                </ActionIcon>
+              </Tooltip>
+            );
+        }
+      },
+    },
+  ];
 
   return (
     <DataTable
@@ -181,102 +326,9 @@ export const ProcessTable = (
           <Expanded info={expandableInfo(info)!} />
         ),
       }}
-      columns={[
-        {
-          accessor: "reaction",
-          render: (record) => <Latex>{reactionAsLatex(record.reaction)}</Latex>,
-        },
-        {
-          accessor: "data",
-          title: "Data",
-          width: 120,
-          render: ({ info: { data } }) => (
-            <Text size="sm">{dataTypeLabels[data.type] ?? data.type}</Text>
-          ),
-        },
-        {
-          accessor: "type",
-          title: "Type",
-          render: ({ reaction }) => reaction.typeTags.join(", "),
-          filter: (
-            <MultiSelect
-              label="Type tags"
-              description="Show all processes that are of one of the selected types"
-              data={availableTags}
-              value={selectedTags}
-              onChange={(tags) => {
-                setSelectedTags(tags);
-                setPage(1);
-              }}
-              leftSection={<IconSearch size={16} />}
-              clearable
-              searchable
-            />
-          ),
-          filtering: true,
-        },
-        {
-          accessor: "database",
-          title: "Database",
-          render: ({ info: { isPartOf } }) => isPartOf[0].contributor.name,
-        },
-        {
-          accessor: "set",
-          title: "Set",
-          render: ({ info: { isPartOf } }) => isPartOf[0].name,
-        },
-        {
-          accessor: "reference",
-          title: "Source",
-          render: ({ info: { references } }) =>
-            renderReferences(references ?? [], referenceMarkers),
-        },
-        {
-          accessor: "actions",
-          textAlign: "center",
-          width: 80,
-          render: ({ info }) => {
-            if (expandableInfo(info) !== undefined) {
-              return expanded.includes(info._key)
-                ? (
-                  <Tooltip label="Hide details">
-                    <ActionIcon size="sm" variant="subtle">
-                      <IconEyeClosed size={20} />
-                    </ActionIcon>
-                  </Tooltip>
-                )
-                : (
-                  <Tooltip label="Show details">
-                    <ActionIcon size="sm" variant="subtle">
-                      <IconEye size={20} />
-                    </ActionIcon>
-                  </Tooltip>
-                );
-            }
-          },
-        },
-      ]}
-      selectedRecords={selected}
-      onSelectedRecordsChange={onChangeSelected}
-      isRecordSelectable={isPlottable}
-      allRecordsSelectionCheckboxProps={{
-        "aria-label": "Select all records",
-        checked: selectable.length > 0 && nrSelected === selectable.length,
-        indeterminate: nrSelected > 0 && nrSelected < selectable.length,
-        onChange: () =>
-          onChangeSelected(toggleAll(processes, selectable, selected)),
-      }}
-      getRecordSelectionCheckboxProps={(record) => {
-        const { _key } = record.info;
-        return isPlottable(record)
-          ? { color: colorMap.get(_key), className: classes.checkbox }
-          : {
-            className: classes.checkboxDisabled,
-            // The disabled input itself does not fire hover events, so
-            // the tooltip goes on the root element.
-            wrapperProps: { title: "Expression data cannot be plotted yet" },
-          };
-      }}
+      customRowAttributes={(record) =>
+        isSelected(record) ? { "data-selected": true } : {}}
+      columns={columns}
     />
   );
 };
