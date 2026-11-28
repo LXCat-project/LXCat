@@ -14,10 +14,8 @@ import { DenormalizedProcess } from "../denormalized-process";
 interface ChartProps {
   processes: Array<DenormalizedProcess>;
   colors: Array<string>;
-  // Axis titles are absent for data whose unit is unknown, e.g. the
-  // expression-type rate coefficients, which cannot be plotted.
-  xlabel?: string;
-  ylabel?: string;
+  xlabel: string;
+  ylabel: string;
 }
 
 const Plot = createPlotlyComponent(Plotly);
