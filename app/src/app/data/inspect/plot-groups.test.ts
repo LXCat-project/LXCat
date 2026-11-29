@@ -57,6 +57,20 @@ describe("yGroupOf", () => {
     });
   });
 
+  test("counts stoichiometric coefficients, not species entries", () => {
+    const process = ({
+      info: {
+        type: "RateCoefficient",
+        data: { type: "Expression", expression: "1*m^6/s" },
+      },
+      reaction: { lhs: [{ count: 1 }, { count: 2 }] },
+    }) as DenormalizedProcess;
+    expect(yGroupOf(process)).toEqual({
+      key: "Three-body",
+      label: "Three-body",
+    });
+  });
+
   test("shows unknown and non-rate units as stored", () => {
     expect(yGroupOf(lut({
       units: ["eV", "m^2"],

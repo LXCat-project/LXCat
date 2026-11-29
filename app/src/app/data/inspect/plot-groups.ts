@@ -56,8 +56,13 @@ export const yGroupOf = (process: DenormalizedProcess): YGroupInfo => {
     case "Constant":
       return unitYGroup(data.unit);
     case "Expression": {
-      const label = arityYLabel(process.reaction.lhs.length);
-      return { key: label, label };
+      // Sum the stoichiometric coefficients: `e + Ar + Ar` can be stored as
+      // two entries, the second with count 2.
+      const arity = process.reaction.lhs.reduce(
+        (consumed, { count }) => consumed + count,
+        0,
+      );
+      return { key: arityYLabel(arity), label: arityYLabel(arity) };
     }
   }
 };
