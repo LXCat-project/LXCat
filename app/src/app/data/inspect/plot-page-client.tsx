@@ -138,7 +138,7 @@ export const PlotPageClient = (
 
   const [segmentControl, setSegmentControl] = useState({
     dataType: infoTypes[0],
-    yGroup: groupsByType[infoTypes[0]][0].key,
+    yGroup: groupsByType[infoTypes[0]][0].label,
     // Undefined when the y-axis group has no tabulated data.
     xGroup: groupsByType[infoTypes[0]][0].xGroups[0]?.key as
       | string
@@ -152,7 +152,7 @@ export const PlotPageClient = (
       type,
       Object.fromEntries(
         yGroups.map((yGroup) => [
-          yGroup.key,
+          yGroup.label,
           Object.fromEntries(
             yGroup.xGroups.map((xGroup) => [
               xGroup.key,
@@ -172,7 +172,7 @@ export const PlotPageClient = (
   // The current selection: the y group of the info type and, within it,
   // the x group (undefined when it has no tabulated data).
   const yGroups = groupsByType[segmentControl.dataType];
-  const yGroup = yGroups.find(({ key }) => key === segmentControl.yGroup)!;
+  const yGroup = yGroups.find(({ label }) => label === segmentControl.yGroup)!;
   const xGroup = segmentControl.xGroup === undefined
     ? undefined
     : yGroup.xGroups.find(({ key }) => key === segmentControl.xGroup);
@@ -183,7 +183,7 @@ export const PlotPageClient = (
   // The selection of a group without tabulated data has no plot, so it is
   // inert; only the tabulated groups carry a selection.
   const selected = xGroup
-    ? newSelected[segmentControl.dataType][yGroup.key][xGroup.key]
+    ? newSelected[segmentControl.dataType][yGroup.label][xGroup.key]
     : [];
   const onChangeSelected = (processes: Array<DenormalizedProcess>) => {
     if (xGroup) {
@@ -191,8 +191,8 @@ export const PlotPageClient = (
         ...newSelected,
         [segmentControl.dataType]: {
           ...newSelected[segmentControl.dataType],
-          [yGroup.key]: {
-            ...newSelected[segmentControl.dataType][yGroup.key],
+          [yGroup.label]: {
+            ...newSelected[segmentControl.dataType][yGroup.label],
             [xGroup.key]: processes,
           },
         },
@@ -284,7 +284,7 @@ export const PlotPageClient = (
               onChange={(dataType) =>
                 setSegmentControl({
                   dataType,
-                  yGroup: groupsByType[dataType][0].key,
+                  yGroup: groupsByType[dataType][0].label,
                   xGroup: groupsByType[dataType][0].xGroups[0]?.key,
                 })}
               data={tabData.filter((entry) => infoTypes.includes(entry.value))}
@@ -299,11 +299,11 @@ export const PlotPageClient = (
                         setSegmentControl({
                           dataType: segmentControl.dataType,
                           yGroup,
-                          xGroup: yGroups.find(({ key }) => key === yGroup)!
+                          xGroup: yGroups.find(({ label }) => label === yGroup)!
                             .xGroups[0]?.key,
                         })}
-                      data={yGroups.map(({ key, label }) => ({
-                        value: key,
+                      data={yGroups.map(({ label }) => ({
+                        value: label,
                         label,
                       }))}
                     />

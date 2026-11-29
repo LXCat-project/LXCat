@@ -28,12 +28,12 @@ describe("yGroupOf", () => {
       units: ["eV", "m^3/s"],
       variable: "T_e",
       values: [[1, 2]],
-    }))).toEqual({ key: "Two-body", label: "Two-body" });
+    }))).toBe("Two-body");
     expect(yGroupOf(lut({
       units: ["eV", "m^6/s"],
       variable: "T_e",
       values: [[1, 2]],
-    }))).toEqual({ key: "Three-body", label: "Three-body" });
+    }))).toBe("Three-body");
   });
 
   test("classifies data without a unit by reaction arity", () => {
@@ -43,18 +43,9 @@ describe("yGroupOf", () => {
         type: "RateCoefficient",
         data: { type: "Expression", expression: "1*m^3/s" },
       }, lhs);
-    expect(yGroupOf(expression(1))).toEqual({
-      key: "One-body",
-      label: "One-body",
-    });
-    expect(yGroupOf(expression(2))).toEqual({
-      key: "Two-body",
-      label: "Two-body",
-    });
-    expect(yGroupOf(expression(3))).toEqual({
-      key: "Three-body",
-      label: "Three-body",
-    });
+    expect(yGroupOf(expression(1))).toBe("One-body");
+    expect(yGroupOf(expression(2))).toBe("Two-body");
+    expect(yGroupOf(expression(3))).toBe("Three-body");
   });
 
   test("counts stoichiometric coefficients, not species entries", () => {
@@ -65,17 +56,14 @@ describe("yGroupOf", () => {
       },
       reaction: { lhs: [{ count: 1 }, { count: 2 }] },
     }) as DenormalizedProcess;
-    expect(yGroupOf(process)).toEqual({
-      key: "Three-body",
-      label: "Three-body",
-    });
+    expect(yGroupOf(process)).toBe("Three-body");
   });
 
   test("shows unknown and non-rate units as stored", () => {
     expect(yGroupOf(lut({
       units: ["eV", "m^2"],
       values: [[1, 2]],
-    }))).toEqual({ key: "m^2", label: "m^2" });
+    }))).toBe("m^2");
     expect(yGroupOf(process({
       type: "RateCoefficient",
       data: { type: "Constant", value: 0, unit: "cm^3/s" },
@@ -183,7 +171,7 @@ describe("groupsOf", () => {
     }, 1);
 
     const groups = groupsOf([lutProcess, expression, wall]);
-    expect(groups.map(({ key }) => key)).toEqual(["Two-body", "One-body"]);
+    expect(groups.map(({ label }) => label)).toEqual(["Two-body", "One-body"]);
     expect(groups[0].axisAgnostic).toEqual([expression]);
     expect(groups[1].axisAgnostic).toEqual([wall]);
   });

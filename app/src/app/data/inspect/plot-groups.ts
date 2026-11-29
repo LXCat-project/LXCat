@@ -37,16 +37,13 @@ const yLabelOf = (type: DenormalizedProcess["info"]["type"]) =>
     ? "Cross section"
     : "Rate coefficient";
 
-export type YGroupInfo = { key: string; label: string };
-
 /**
  * The y-axis group of a process: its rate-coefficient order (Two-body,
  * Three-body, …), the cross-section unit, or the reaction arity for data
- * without a stored unit. The key is the label, so a two-body LUT (unit
- * `m^3/s`) and a two-body expression (two consumed species) end up in the
- * same group.
+ * without a stored unit. A two-body LUT (unit `m^3/s`) and a two-body
+ * expression (two consumed species) end up in the same group.
  */
-export const yGroupOf = (process: DenormalizedProcess): YGroupInfo => {
+export const yGroupOf = (process: DenormalizedProcess): string => {
   const { data } = process.info;
   switch (data.type) {
     case "LUT":
@@ -62,15 +59,12 @@ export const yGroupOf = (process: DenormalizedProcess): YGroupInfo => {
         (consumed, { count }) => consumed + count,
         0,
       );
-      return { key: arityYLabel(arity), label: arityYLabel(arity) };
+      return arityYLabel(arity);
     }
   }
 };
 
-const unitYGroup = (unit: string): YGroupInfo => {
-  const label = unitYLabels[unit] ?? unit;
-  return { key: label, label };
-};
+const unitYGroup = (unit: string) => unitYLabels[unit] ?? unit;
 
 export type XGroupInfo = {
   key: string;
@@ -140,7 +134,9 @@ export type XGroup = XGroupInfo & {
   processes: Array<DenormalizedProcess>;
 };
 
-export type YGroup = YGroupInfo & {
+export type YGroup = {
+  /** The group's name and identity, shown in the y-axis selector. */
+  label: string;
   /** The x-axis groups of this y-axis group, in order of appearance. */
   xGroups: Array<XGroup>;
   /** Processes without an x axis (constants, expressions), shown in the
@@ -162,13 +158,13 @@ export const groupsOf = (
   const xByKey = new Map<string, Map<string, XGroup>>();
 
   for (const process of processes) {
-    const y = yGroupOf(process);
-    let yGroup = yByKey.get(y.key);
+    const label = yGroupOf(process);
+    let yGroup = yByKey.get(label);
     if (yGroup === undefined) {
-      yGroup = { key: y.key, label: y.label, xGroups: [], axisAgnostic: [] };
-      yByKey.set(y.key, yGroup);
+      yGroup = { label, xGroups: [], axisAgnostic: [] };
+      yByKey.set(label, yGroup);
       yGroups.push(yGroup);
-      xByKey.set(y.key, new Map());
+      xByKey.set(label, new Map());
     }
 
     const x = xGroupOf(process);
@@ -177,7 +173,7 @@ export const groupsOf = (
       continue;
     }
 
-    const xs = xByKey.get(y.key)!;
+    const xs = xByKey.get(label)!;
     let xGroup = xs.get(x.key);
     if (xGroup === undefined) {
       xGroup = { ...x, processes: [] };
