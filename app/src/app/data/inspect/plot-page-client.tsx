@@ -12,13 +12,13 @@ import {
   Alert,
   Button,
   Center,
+  EmptyState,
   Fieldset,
   Grid,
   Group,
   Loader,
   SegmentedControl,
   Stack,
-  Text,
 } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import {
@@ -333,10 +333,10 @@ export const PlotPageClient = (
                     />
                   )
                   : (
-                    <Text c="dimmed">
-                      This group has no tabulated data to plot; see the table
-                      below for its processes.
-                    </Text>
+                    <EmptyState
+                      title="No tabulated data"
+                      description="This group has only constants and expressions; see the processes table."
+                    />
                   )}
               </Stack>
             </Fieldset>
