@@ -99,7 +99,7 @@ export const CSTable = ({ sets, loading, loadItems }: Props) => {
           ),
         },
         { accessor: "name", title: "Set" },
-        { accessor: "nrItems", title: "Cross sections" },
+        { accessor: "nrItems", title: "Data items" },
         {
           accessor: "version",
           title: "Version",

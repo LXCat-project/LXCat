@@ -113,7 +113,7 @@ export const CSClient: NextPage<Props> = ({
       if (request === latestRequest.current) {
         notifications.show({
           color: "red",
-          title: "Could not search for cross sections",
+          title: "Could not search for data items",
           message: "Your selection was not applied. Try again.",
         });
       }
@@ -131,7 +131,7 @@ export const CSClient: NextPage<Props> = ({
       </Head>
       <Container size="xl" py="md">
         <Stack>
-          <Fieldset legend="Build your reaction template to search for cross sections">
+          <Fieldset legend="Build your reaction template to search for data items">
             <Filter
               selection={selection}
               options={options}
@@ -176,7 +176,7 @@ export const CSClient: NextPage<Props> = ({
                 )
                 : (
                   <Tooltip
-                    label={`${total} cross sections match, and at most ${PLOT_SIZE} can be plotted. Narrow down your selection.`}
+                    label={`${total} data items match, and at most ${PLOT_SIZE} can be plotted. Narrow down your selection.`}
                   >
                     <div>
                       <Button
@@ -195,8 +195,9 @@ export const CSClient: NextPage<Props> = ({
             <Stack gap="xs">
               {total > 0 && (
                 <Text size="sm" c="dimmed">
-                  {total} cross {total === 1 ? "section" : "sections"} in{" "}
-                  {sets.length} {sets.length === 1 ? "set" : "sets"}
+                  {total} data {total === 1 ? "item" : "items"} in {sets.length}
+                  {" "}
+                  {sets.length === 1 ? "set" : "sets"}
                 </Text>
               )}
               <CSTable
