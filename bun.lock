@@ -22,7 +22,7 @@
         "@lxcat/schema": "workspace:^",
         "@mantine/carousel": "^9.8.3",
         "@mantine/code-highlight": "^9.8.3",
-        "@mantine/core": "^9.8.3",
+        "@mantine/core": "^9.9.0",
         "@mantine/form": "^9.8.3",
         "@mantine/hooks": "^9.8.3",
         "@mantine/modals": "^9.8.3",
@@ -614,7 +614,7 @@
 
     "@mantine/code-highlight": ["@mantine/code-highlight@9.8.3", "", { "dependencies": { "clsx": "^2.1.1", "diff": "^9.0.0" }, "peerDependencies": { "@mantine/core": "9.8.3", "@mantine/hooks": "9.8.3", "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-cfja0I1DY9xHvEhYYSEP9zqPWuLMw6ZSn4n28yiRdaWjF37pL8wDCTKqgw/ZXwe9pXdYwBIg682ZEdXGv31KWw=="],
 
-    "@mantine/core": ["@mantine/core@9.8.3", "", { "dependencies": { "@floating-ui/react": "^0.27.20", "clsx": "^2.1.1", "react-number-format": "^5.4.5", "react-remove-scroll": "^2.7.2", "type-fest": "^5.10.0" }, "peerDependencies": { "@mantine/hooks": "9.8.3", "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-Ec+PLOh7tk+CRAAgCpgy8Ut31keF4+IIVsZxd4DeP7xJ7PYmI7l+Ct757RkuM+lcmigT3Q0QHSc1Wwsfqz7rxA=="],
+    "@mantine/core": ["@mantine/core@9.9.0", "", { "dependencies": { "@floating-ui/react": "^0.27.20", "clsx": "^2.1.1", "react-number-format": "^5.4.5", "react-remove-scroll": "^2.7.2", "type-fest": "^5.10.0" }, "peerDependencies": { "@mantine/hooks": "9.9.0", "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-QRuoRhZRNeR60hzvaIKSz09b6+Js0YpXqt8kWP0jkPqLpDTWjoV1BHjZ83Ve5MvuDu6xDarogp+tzO1UQWPjtw=="],
 
     "@mantine/form": ["@mantine/form@9.8.3", "", { "dependencies": { "@standard-schema/spec": "^1.1.0", "fast-deep-equal": "^3.1.3", "klona": "^2.0.6" }, "peerDependencies": { "react": "^19.2.0" } }, "sha512-p6T0dKNiD82X2U3rllxYTC6SbRbsLyazWr2xgzVoTSLkKnYL07U+EiPulyK6r+SrkgWZ2WB9j/wBF9DCP3BrQQ=="],
 
@@ -3257,6 +3257,14 @@
     "@istanbuljs/load-nyc-config/find-up": ["find-up@4.1.0", "", { "dependencies": { "locate-path": "^5.0.0", "path-exists": "^4.0.0" } }, "sha512-PpOwAdQ/YlXQ2vj8a3h8IipDuYRi3wceVQQGYWxNINccq40Anw7BlsEXCMbt1Zt+OLA6Fq9suIpIWD0OsnISlw=="],
 
     "@istanbuljs/load-nyc-config/js-yaml": ["js-yaml@3.14.2", "", { "dependencies": { "argparse": "^1.0.7", "esprima": "^4.0.0" }, "bin": { "js-yaml": "bin/js-yaml.js" } }, "sha512-PMSmkqxr106Xa156c2M265Z+FTrPl+oxd/rgOQy2tijQeK5TxQ43psO1ZCwhVOSdnn+RzkzlRz/eY4BgJBYVpg=="],
+
+    "@mantine/carousel/@mantine/core": ["@mantine/core@9.8.3", "", { "dependencies": { "@floating-ui/react": "^0.27.20", "clsx": "^2.1.1", "react-number-format": "^5.4.5", "react-remove-scroll": "^2.7.2", "type-fest": "^5.10.0" }, "peerDependencies": { "@mantine/hooks": "9.8.3", "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-Ec+PLOh7tk+CRAAgCpgy8Ut31keF4+IIVsZxd4DeP7xJ7PYmI7l+Ct757RkuM+lcmigT3Q0QHSc1Wwsfqz7rxA=="],
+
+    "@mantine/code-highlight/@mantine/core": ["@mantine/core@9.8.3", "", { "dependencies": { "@floating-ui/react": "^0.27.20", "clsx": "^2.1.1", "react-number-format": "^5.4.5", "react-remove-scroll": "^2.7.2", "type-fest": "^5.10.0" }, "peerDependencies": { "@mantine/hooks": "9.8.3", "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-Ec+PLOh7tk+CRAAgCpgy8Ut31keF4+IIVsZxd4DeP7xJ7PYmI7l+Ct757RkuM+lcmigT3Q0QHSc1Wwsfqz7rxA=="],
+
+    "@mantine/modals/@mantine/core": ["@mantine/core@9.8.3", "", { "dependencies": { "@floating-ui/react": "^0.27.20", "clsx": "^2.1.1", "react-number-format": "^5.4.5", "react-remove-scroll": "^2.7.2", "type-fest": "^5.10.0" }, "peerDependencies": { "@mantine/hooks": "9.8.3", "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-Ec+PLOh7tk+CRAAgCpgy8Ut31keF4+IIVsZxd4DeP7xJ7PYmI7l+Ct757RkuM+lcmigT3Q0QHSc1Wwsfqz7rxA=="],
+
+    "@mantine/notifications/@mantine/core": ["@mantine/core@9.8.3", "", { "dependencies": { "@floating-ui/react": "^0.27.20", "clsx": "^2.1.1", "react-number-format": "^5.4.5", "react-remove-scroll": "^2.7.2", "type-fest": "^5.10.0" }, "peerDependencies": { "@mantine/hooks": "9.8.3", "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-Ec+PLOh7tk+CRAAgCpgy8Ut31keF4+IIVsZxd4DeP7xJ7PYmI7l+Ct757RkuM+lcmigT3Q0QHSc1Wwsfqz7rxA=="],
 
     "@maplibre/maplibre-gl-style-spec/@mapbox/unitbezier": ["@mapbox/unitbezier@0.0.1", "", {}, "sha512-nMkuDXFv60aBr9soUG5q+GvZYL+2KZHVvsqFCzqnkGEf46U2fvmytHaEVc1/YZbiLn8X+eR3QzX1+dwDO1lxlw=="],
 
