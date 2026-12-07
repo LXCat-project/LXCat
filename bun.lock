@@ -20,7 +20,7 @@
         "@lxcat/converter": "workspace:^",
         "@lxcat/database": "workspace:^",
         "@lxcat/schema": "workspace:^",
-        "@mantine/carousel": "^9.8.3",
+        "@mantine/carousel": "^9.9.0",
         "@mantine/code-highlight": "^9.8.3",
         "@mantine/core": "^9.8.3",
         "@mantine/form": "^9.8.3",
@@ -610,7 +610,7 @@
 
     "@lxcat/tsconfig": ["@lxcat/tsconfig@workspace:packages/tsconfig"],
 
-    "@mantine/carousel": ["@mantine/carousel@9.8.3", "", { "peerDependencies": { "@mantine/core": "9.8.3", "@mantine/hooks": "9.8.3", "embla-carousel": ">=8.0.0", "embla-carousel-react": ">=8.0.0", "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-crKLZPOx+mBDFbghNu46vxdnILA1vKZPJ0M85+o3z0Lq3XkiUgcjL4z89V0u5SomTIw5KSmFRuzPHc4pO6n/bw=="],
+    "@mantine/carousel": ["@mantine/carousel@9.9.0", "", { "peerDependencies": { "@mantine/core": "9.9.0", "@mantine/hooks": "9.9.0", "embla-carousel": ">=8.0.0", "embla-carousel-react": ">=8.0.0", "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-dquhCODxpAS5jSIRTZWyNJXvgK1Ptxt+3zeG2qHKLlCz6iNif0vzZ4dzyNiZJTahvtRV3o6HS4i0esxB4kFFHg=="],
 
     "@mantine/code-highlight": ["@mantine/code-highlight@9.8.3", "", { "dependencies": { "clsx": "^2.1.1", "diff": "^9.0.0" }, "peerDependencies": { "@mantine/core": "9.8.3", "@mantine/hooks": "9.8.3", "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-cfja0I1DY9xHvEhYYSEP9zqPWuLMw6ZSn4n28yiRdaWjF37pL8wDCTKqgw/ZXwe9pXdYwBIg682ZEdXGv31KWw=="],
 
