@@ -75,7 +75,7 @@
         "@types/json-schema": "^7.0.15",
         "@types/mdast": "^4.0.4",
         "@types/node": "^26.6.12",
-        "@types/oidc-provider": "^9.16.0",
+        "@types/oidc-provider": "^9.16.1",
         "@types/plotly.js-basic-dist": "^1.54.4",
         "@types/react": "19.3.3",
         "@types/react-plotly.js": "^2.6.4",
@@ -1040,7 +1040,7 @@
 
     "@types/node": ["@types/node@26.6.12", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg=="],
 
-    "@types/oidc-provider": ["@types/oidc-provider@9.16.0", "", { "dependencies": { "@types/keygrip": "*", "@types/koa": "*", "@types/node": "*" } }, "sha512-z0MiqYdjyzmHznxxkr8SSsJxMns7hfqcciS3qfnrQRAGh5YfcyC7h7T3sANVVtXjS3c/i3D0Brk6drB1uPBerQ=="],
+    "@types/oidc-provider": ["@types/oidc-provider@9.16.1", "", { "dependencies": { "@types/keygrip": "*", "@types/koa": "*", "@types/node": "*" } }, "sha512-MgtYh2L3vlMUxgYSGSYBEz5P9/zJtJg2JTdC4gD+hNhzXtgDGgqT2BjJTQD2pj1Lexwss+ItBNu8+HKOEDffgQ=="],
 
     "@types/pbf": ["@types/pbf@3.0.5", "", {}, "sha512-j3pOPiEcWZ34R6a6mN07mUkM4o4Lwf6hPNt8eilOeZhTFbxFXmKhvXl9Y28jotFPaI1bpPDJsbCprUoNke6OrA=="],
 
