@@ -28,6 +28,6 @@
   "devDependencies": {
     "@napi-rs/cli": "^3.12.0",
     "@types/bun": "^1.4.5",
-    "tsx": "^4.23.15"
+    "tsx": "^4.23.16"
   }
 }
