@@ -42,7 +42,7 @@
     "highlight.js": "^11.13.0",
     "immer": "^11.2.14",
     "katex": "0.19.1",
-    "mantine-datatable": "^9.9.2",
+    "mantine-datatable": "^9.9.3",
     "mdast-util-from-markdown": "^2.1.0",
     "mermaid": "^12.4.1",
     "nanoid": "^6.0.2",
