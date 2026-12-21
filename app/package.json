@@ -99,6 +99,6 @@
     "postcss-simple-vars": "^7.0.1",
     "swc-plugin-coverage-instrument": "^0.0.33",
     "testcontainers": "^12.2.2",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }
