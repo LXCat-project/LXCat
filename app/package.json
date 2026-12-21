@@ -89,7 +89,7 @@
     "dotenv": "^18.0.10",
     "dprint": "^0.67.1",
     "eslint": "^9.39.5",
-    "eslint-config-next": "16.5.1",
+    "eslint-config-next": "16.5.3",
     "nyc": "^18.0.0",
     "oidc-provider": "^9.16.1",
     "playwright-test-coverage": "^1.2.12",
