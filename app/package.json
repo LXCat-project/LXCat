@@ -44,7 +44,7 @@
     "katex": "0.19.1",
     "mantine-datatable": "^9.9.3",
     "mdast-util-from-markdown": "^2.1.0",
-    "mermaid": "^12.4.1",
+    "mermaid": "^13.0.0",
     "nanoid": "^6.0.2",
     "next": "^16.5.3",
     "next-auth": "^4.24.15",
