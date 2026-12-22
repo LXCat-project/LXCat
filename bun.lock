@@ -29,7 +29,7 @@
         "@mantine/notifications": "^9.9.1",
         "@mdx-js/mdx": "^3.1.1",
         "@next/bundle-analyzer": "^16.5.3",
-        "@tabler/icons-react": "^3.59.0",
+        "@tabler/icons-react": "^3.60.0",
         "clsx": "^2.1.1",
         "github-slugger": "^2.0.0",
         "glob": "^14.0.6",
@@ -882,9 +882,9 @@
 
     "@swc/helpers": ["@swc/helpers@0.5.24", "", {}, "sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg=="],
 
-    "@tabler/icons": ["@tabler/icons@3.59.0", "", {}, "sha512-NKtHK6GgS2Q6ZwG7PuWyW4omrB57EgxfU202OM6SH6HYff176egrf9k990Q9Ccz7FODPfEMMaA+iPqN6jNiM+w=="],
+    "@tabler/icons": ["@tabler/icons@3.60.0", "", {}, "sha512-2oeGU2JMCYa8H4jBDmXYRywgKJokKq649wlYFK4M0u0yCYciPKNTujL8O+ENF/wIqviI3nECRvv9s5Yy7nrjhQ=="],
 
-    "@tabler/icons-react": ["@tabler/icons-react@3.59.0", "", { "dependencies": { "@tabler/icons": "3.59.0" }, "peerDependencies": { "react": ">= 16" } }, "sha512-k/S/Zg63ev0F4OjJba7GmwYizExSORBFmE/iMf5ZJeQa8EycCoMOBWNBL8uxVDqBm2jOTY4qniOoRswVN+Cllw=="],
+    "@tabler/icons-react": ["@tabler/icons-react@3.60.0", "", { "dependencies": { "@tabler/icons": "3.60.0" }, "peerDependencies": { "react": ">= 16" } }, "sha512-A9FnJKTUQV76akd5hs+v6VdyJYa7fm6lJqzHAuRovCnB2a0S4F9CaM5awhazHiP9JSGk+hGHBj4WZs0X7g5MEQ=="],
 
     "@testcontainers/arangodb": ["@testcontainers/arangodb@12.2.3", "", { "dependencies": { "testcontainers": "^12.2.3" } }, "sha512-/K6Kea5dRQyI8n6ZO2r46G+c9E/m/rZjzZPTbyDamr1Q+i5VjUvQZwZwmmEriXQ/HRO30ASlzg0N8WvmzrKk9w=="],
 
