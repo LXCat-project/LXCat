@@ -21,6 +21,11 @@ import { PAGE_SIZE } from "../../../cs/constants";
 import { reactionAsLatex } from "../../../cs/reaction";
 import { Latex } from "../../../shared/latex";
 import { DenormalizedProcess } from "../denormalized-process";
+import {
+  hasComments,
+  hasProcessDetails,
+  parameterEntries,
+} from "./process-details";
 import classes from "./process-table.module.css";
 import { toggleAll } from "./selection";
 
@@ -127,29 +132,54 @@ export const ProcessTable = (
         `${from}–${to} of ${totalRecords}`}
       rowExpansion={{
         allowMultiple: true,
-        expandable: ({ record: { info: { comments } } }) =>
-          comments !== undefined && comments.length > 0,
+        expandable: ({ record: { info } }) => hasProcessDetails(info),
         expanded: {
           recordIds: expanded,
           onRecordIdsChange: setExpanded,
         },
-        content: ({ record: { info: { comments } } }) => (
-          <Box className={classes.nested}>
-            <Text fw={700}>Comments:</Text>
-            <List type="unordered">
-              {comments?.map((comment, index) => (
-                <List.Item key={index}>
-                  <Text>{comment}</Text>
-                </List.Item>
-              ))}
-            </List>
-          </Box>
-        ),
+        content: ({ record: { info } }) => {
+          const parameters = parameterEntries(info);
+          return (
+            <Box className={classes.nested}>
+              <Stack gap="xs">
+                {parameters.length > 0 && (
+                  <>
+                    <Text fw={700}>Parameters:</Text>
+                    <List type="unordered">
+                      {parameters.map((entry, index) => (
+                        <List.Item key={index}>
+                          <Text>{entry}</Text>
+                        </List.Item>
+                      ))}
+                    </List>
+                  </>
+                )}
+                {hasComments(info) && (
+                  <>
+                    <Text fw={700}>Comments:</Text>
+                    <List type="unordered">
+                      {info.comments?.map((comment, index) => (
+                        <List.Item key={index}>
+                          <Text>{comment}</Text>
+                        </List.Item>
+                      ))}
+                    </List>
+                  </>
+                )}
+              </Stack>
+            </Box>
+          );
+        },
       }}
       columns={[
         {
           accessor: "reaction",
           render: (record) => <Latex>{reactionAsLatex(record.reaction)}</Latex>,
+        },
+        {
+          accessor: "threshold",
+          title: "Threshold (eV)",
+          render: ({ info }) => info.threshold,
         },
         {
           accessor: "type",
@@ -192,18 +222,18 @@ export const ProcessTable = (
           accessor: "actions",
           textAlign: "center",
           width: 80,
-          render: ({ info: { _key, comments } }) => {
-            if (comments && comments.length > 0) {
-              return expanded.includes(_key)
+          render: ({ info }) => {
+            if (hasProcessDetails(info)) {
+              return expanded.includes(info._key)
                 ? (
-                  <Tooltip label="Hide comments">
+                  <Tooltip label="Hide details">
                     <ActionIcon size="sm" variant="subtle">
                       <IconEyeClosed size={20} />
                     </ActionIcon>
                   </Tooltip>
                 )
                 : (
-                  <Tooltip label="Show comments">
+                  <Tooltip label="Show details">
                     <ActionIcon size="sm" variant="subtle">
                       <IconEye size={20} />
                     </ActionIcon>
