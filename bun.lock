@@ -23,7 +23,7 @@
         "@mantine/carousel": "^9.9.2",
         "@mantine/code-highlight": "^9.9.2",
         "@mantine/core": "^9.9.2",
-        "@mantine/form": "^9.9.1",
+        "@mantine/form": "^9.9.2",
         "@mantine/hooks": "^9.9.2",
         "@mantine/modals": "^9.9.2",
         "@mantine/notifications": "^9.9.2",
@@ -614,7 +614,7 @@
 
     "@mantine/core": ["@mantine/core@9.9.2", "", { "dependencies": { "@floating-ui/react": "^0.27.20", "clsx": "^2.1.1", "react-number-format": "^5.4.5", "react-remove-scroll": "^2.7.2", "type-fest": "^5.10.0" }, "peerDependencies": { "@mantine/hooks": "9.9.2", "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-DhzRQO9TJDHTAyfhWcMKufWrjl9hfGUibD7rVKSAezHzz65UZn/m0ZniFogYhMtRarQiGYK+WU1xTvBYM9XrWA=="],
 
-    "@mantine/form": ["@mantine/form@9.9.1", "", { "dependencies": { "@standard-schema/spec": "^1.1.0", "fast-deep-equal": "^3.1.3", "klona": "^2.0.6" }, "peerDependencies": { "react": "^19.2.0" } }, "sha512-9vkUKdKi4cKkhuJJSc2C1/O88APE8AbtTiPsQsNoqtYktRjz2h1EewoZbXlnpaZygcu1RCFsRExTsi0WvAjj+w=="],
+    "@mantine/form": ["@mantine/form@9.9.2", "", { "dependencies": { "@standard-schema/spec": "^1.1.0", "fast-deep-equal": "^3.1.3", "klona": "^2.0.6" }, "peerDependencies": { "react": "^19.2.0" } }, "sha512-Oe+8Wz6HrVVLMi7d3Jm+QKxFqcrfw6TbzloJf6fagaKzZ5NSwqz2bhxc/4WYnebesJvElVTtbXgz5wxApksW4Q=="],
 
     "@mantine/hooks": ["@mantine/hooks@9.9.2", "", { "peerDependencies": { "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-1CC1enLKlQ8n9x5lAV/ejhL+Wq8ie6Jtu8oSRiHuVJ0wjKRo+5I5y5ApRbuFVDImCkZBRsmKAMmcHw1d2Itg2w=="],
 
@@ -3181,8 +3181,6 @@
     "@istanbuljs/load-nyc-config/find-up": ["find-up@4.1.0", "", { "dependencies": { "locate-path": "^5.0.0", "path-exists": "^4.0.0" } }, "sha512-PpOwAdQ/YlXQ2vj8a3h8IipDuYRi3wceVQQGYWxNINccq40Anw7BlsEXCMbt1Zt+OLA6Fq9suIpIWD0OsnISlw=="],
 
     "@istanbuljs/load-nyc-config/js-yaml": ["js-yaml@3.14.2", "", { "dependencies": { "argparse": "^1.0.7", "esprima": "^4.0.0" }, "bin": { "js-yaml": "bin/js-yaml.js" } }, "sha512-PMSmkqxr106Xa156c2M265Z+FTrPl+oxd/rgOQy2tijQeK5TxQ43psO1ZCwhVOSdnn+RzkzlRz/eY4BgJBYVpg=="],
-
-    "@mantine/modals/@mantine/core": ["@mantine/core@9.9.1", "", { "dependencies": { "@floating-ui/react": "^0.27.20", "clsx": "^2.1.1", "react-number-format": "^5.4.5", "react-remove-scroll": "^2.7.2", "type-fest": "^5.10.0" }, "peerDependencies": { "@mantine/hooks": "9.9.1", "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-lYIznzrcdky/bdUKU4ThX7ixaMioqwNIVkSr11SAQZF6OSbHJO2N3IFttT4b+7RI4tAFAKF4AAQFt9rnvl35bw=="],
 
     "@maplibre/maplibre-gl-style-spec/@mapbox/unitbezier": ["@mapbox/unitbezier@0.0.1", "", {}, "sha512-nMkuDXFv60aBr9soUG5q+GvZYL+2KZHVvsqFCzqnkGEf46U2fvmytHaEVc1/YZbiLn8X+eR3QzX1+dwDO1lxlw=="],
 
