@@ -25,7 +25,7 @@
         "@mantine/core": "^9.9.1",
         "@mantine/form": "^9.9.1",
         "@mantine/hooks": "^9.9.2",
-        "@mantine/modals": "^9.9.1",
+        "@mantine/modals": "^9.9.2",
         "@mantine/notifications": "^9.9.2",
         "@mdx-js/mdx": "^3.1.1",
         "@next/bundle-analyzer": "^16.5.3",
@@ -618,7 +618,7 @@
 
     "@mantine/hooks": ["@mantine/hooks@9.9.2", "", { "peerDependencies": { "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-1CC1enLKlQ8n9x5lAV/ejhL+Wq8ie6Jtu8oSRiHuVJ0wjKRo+5I5y5ApRbuFVDImCkZBRsmKAMmcHw1d2Itg2w=="],
 
-    "@mantine/modals": ["@mantine/modals@9.9.1", "", { "peerDependencies": { "@mantine/core": "9.9.1", "@mantine/hooks": "9.9.1", "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-xVg4WfHpLfCBveyDCiisXv7d3HFTOJ5TCIR7GAkE13dQbsC6dFQ5ezm1Knqyv/JpFZJyxUdXrZ/nF/n/E+Adqw=="],
+    "@mantine/modals": ["@mantine/modals@9.9.2", "", { "peerDependencies": { "@mantine/core": "9.9.2", "@mantine/hooks": "9.9.2", "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-fGDUeajeF6kk3+otXVc8hGWDHzzdqSi6W73/xVKSAtX7Fw67gFrrj2CKY9c+xuisyF3sWLGS/yKbuBJbhOcOuA=="],
 
     "@mantine/notifications": ["@mantine/notifications@9.9.2", "", { "dependencies": { "@mantine/store": "9.9.2", "react-transition-group": "4.4.5" }, "peerDependencies": { "@mantine/core": "9.9.2", "@mantine/hooks": "9.9.2", "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-qe7UZxSLrL9+dUAy+hK5NNBNfRdayMq+0v7Ez3A9f9VMqbEOup5pDn8Qhgi+w7Y2zuQnLRaMUwpAG3H3jixLHA=="],
 
@@ -3183,8 +3183,6 @@
     "@istanbuljs/load-nyc-config/js-yaml": ["js-yaml@3.14.2", "", { "dependencies": { "argparse": "^1.0.7", "esprima": "^4.0.0" }, "bin": { "js-yaml": "bin/js-yaml.js" } }, "sha512-PMSmkqxr106Xa156c2M265Z+FTrPl+oxd/rgOQy2tijQeK5TxQ43psO1ZCwhVOSdnn+RzkzlRz/eY4BgJBYVpg=="],
 
     "@mantine/core/@mantine/hooks": ["@mantine/hooks@9.9.1", "", { "peerDependencies": { "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-kugNec0Gd0Q5o0sRAQjPRHX+ItbYf42KkjaWS4b8WzQB9BCznpWaZvBjenOF6eTgwjnId0rjiI8GmSVE04yMMw=="],
-
-    "@mantine/modals/@mantine/hooks": ["@mantine/hooks@9.9.1", "", { "peerDependencies": { "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-kugNec0Gd0Q5o0sRAQjPRHX+ItbYf42KkjaWS4b8WzQB9BCznpWaZvBjenOF6eTgwjnId0rjiI8GmSVE04yMMw=="],
 
     "@maplibre/maplibre-gl-style-spec/@mapbox/unitbezier": ["@mapbox/unitbezier@0.0.1", "", {}, "sha512-nMkuDXFv60aBr9soUG5q+GvZYL+2KZHVvsqFCzqnkGEf46U2fvmytHaEVc1/YZbiLn8X+eR3QzX1+dwDO1lxlw=="],
 
