@@ -21,7 +21,7 @@
         "@lxcat/database": "workspace:^",
         "@lxcat/schema": "workspace:^",
         "@mantine/carousel": "^9.9.1",
-        "@mantine/code-highlight": "^9.9.1",
+        "@mantine/code-highlight": "^9.9.2",
         "@mantine/core": "^9.9.1",
         "@mantine/form": "^9.9.1",
         "@mantine/hooks": "^9.9.1",
@@ -610,7 +610,7 @@
 
     "@mantine/carousel": ["@mantine/carousel@9.9.1", "", { "peerDependencies": { "@mantine/core": "9.9.1", "@mantine/hooks": "9.9.1", "embla-carousel": ">=8.0.0", "embla-carousel-react": ">=8.0.0", "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-mggabDfmek9pzn4o7ZbHpfgDTcmKgDd1kW1d75MnlyDw1uCebA8DpGOVA4AyoCNvWKvkseJOqFImo9zI4H7nhw=="],
 
-    "@mantine/code-highlight": ["@mantine/code-highlight@9.9.1", "", { "dependencies": { "clsx": "^2.1.1", "diff": "^9.0.0" }, "peerDependencies": { "@mantine/core": "9.9.1", "@mantine/hooks": "9.9.1", "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-cf7VAOLBA7A9DdmPZPPjnbDxmHRXvFeacHDA7C3mFqh7RamosLoAxYVXVUSnOXetVRf0oPz2sfJcA7/5GxKbwg=="],
+    "@mantine/code-highlight": ["@mantine/code-highlight@9.9.2", "", { "dependencies": { "clsx": "^2.1.1", "diff": "^9.0.0" }, "peerDependencies": { "@mantine/core": "9.9.2", "@mantine/hooks": "9.9.2", "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-mIhYe+zjKny5z8lj7oRE6TJ6ANK7dkRskAJ8g53Z3Z0mATZkFnn/oDSI/RxxcXnq4JEJIJfKm3z1j/AfB4/4Wg=="],
 
     "@mantine/core": ["@mantine/core@9.9.1", "", { "dependencies": { "@floating-ui/react": "^0.27.20", "clsx": "^2.1.1", "react-number-format": "^5.4.5", "react-remove-scroll": "^2.7.2", "type-fest": "^5.10.0" }, "peerDependencies": { "@mantine/hooks": "9.9.1", "react": "^19.2.0", "react-dom": "^19.2.0" } }, "sha512-lYIznzrcdky/bdUKU4ThX7ixaMioqwNIVkSr11SAQZF6OSbHJO2N3IFttT4b+7RI4tAFAKF4AAQFt9rnvl35bw=="],
 
