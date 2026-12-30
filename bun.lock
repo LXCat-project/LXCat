@@ -119,7 +119,7 @@
       "devDependencies": {
         "@eslint/js": "^9.39.2",
         "@lxcat/tsconfig": "workspace:^",
-        "@testcontainers/arangodb": "^12.2.3",
+        "@testcontainers/arangodb": "^12.2.4",
         "@types/bun": "^1.5.0",
         "@types/deep-equal": "^1.0.4",
         "dprint": "^0.67.2",
@@ -886,7 +886,7 @@
 
     "@tabler/icons-react": ["@tabler/icons-react@3.62.0", "", { "dependencies": { "@tabler/icons": "3.62.0" }, "peerDependencies": { "react": ">= 16" } }, "sha512-dUnf3UBlla14pFLC6m+Z7ar3ybIRV0bS3XQVmtTORXX63vR5LF2Dy4146ONomirARg+A9ejUUwotosfs/kCczg=="],
 
-    "@testcontainers/arangodb": ["@testcontainers/arangodb@12.2.3", "", { "dependencies": { "testcontainers": "^12.2.3" } }, "sha512-/K6Kea5dRQyI8n6ZO2r46G+c9E/m/rZjzZPTbyDamr1Q+i5VjUvQZwZwmmEriXQ/HRO30ASlzg0N8WvmzrKk9w=="],
+    "@testcontainers/arangodb": ["@testcontainers/arangodb@12.2.4", "", { "dependencies": { "testcontainers": "^12.2.4" } }, "sha512-/KUyzsgkBgLcuIPlZ0XSJK7Z45Bj9zJrrHT1vme2Gkyq1/UXDsSDpAJNUXfErFOjPUPicHY7JVt0/FoacameFg=="],
 
     "@turbo/darwin-64": ["@turbo/darwin-64@2.11.17", "", { "os": "darwin", "cpu": "x64" }, "sha512-MpAFeWLH3DSXtT/N47Ix8LceqMuFXiPc9PBkRSu7vcx+0rUcQwzWP0SOfhxeceKxcoyT15H4LTxKb8JCwtrE8Q=="],
 
