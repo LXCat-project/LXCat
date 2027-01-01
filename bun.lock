@@ -16,7 +16,7 @@
         "@citation-js/plugin-bibtex": "^0.9.0",
         "@citation-js/plugin-csl": "^0.9.0",
         "@citation-js/plugin-doi": "^0.9.0",
-        "@citation-js/plugin-ris": "^0.9.0",
+        "@citation-js/plugin-ris": "^0.9.1",
         "@lxcat/converter": "workspace:^",
         "@lxcat/database": "workspace:^",
         "@lxcat/schema": "workspace:^",
@@ -220,7 +220,7 @@
 
     "@citation-js/plugin-doi": ["@citation-js/plugin-doi@0.9.0", "", { "dependencies": { "@citation-js/date": "^0.5.0" }, "peerDependencies": { "@citation-js/core": "^0.9.0" } }, "sha512-X82nWiv9G6BTQN0oo1lpzaVa1MKKr8nkJNvcNrWBz0unRJ303CoDf8KHvzKjHjd6gJFe/XiM9em+eAHYyneBjQ=="],
 
-    "@citation-js/plugin-ris": ["@citation-js/plugin-ris@0.9.0", "", { "dependencies": { "@citation-js/date": "^0.5.0", "@citation-js/name": "^0.4.2" }, "peerDependencies": { "@citation-js/core": "^0.9.0" } }, "sha512-cqnZtV5C260xFYnwzu5fnrH/RDOUPuCLH9JOtkIgwUZvGtSbsBJ3sDrBtSXoH1h3/r2Aa1lCiWanVqv6jDRegQ=="],
+    "@citation-js/plugin-ris": ["@citation-js/plugin-ris@0.9.1", "", { "dependencies": { "@citation-js/date": "^0.5.0", "@citation-js/name": "^0.4.2" }, "peerDependencies": { "@citation-js/core": "^0.9.0" } }, "sha512-fawDl/55RLXtLiVe7FFVqa4G9c65CjiPQ6R0R8WbM77ZHmawfwaBP13aFNgPR7vVQNvY/5+7ggtiISMYkRt1JA=="],
 
     "@csstools/cascade-layer-name-parser": ["@csstools/cascade-layer-name-parser@3.0.3", "", { "peerDependencies": { "@csstools/css-parser-algorithms": "^4.0.3", "@csstools/css-tokenizer": "^4.0.3" } }, "sha512-9HiTRVY6yOywrAlBBlQ8KToKfwBlDmLNqTvh52BIe323BepJtFyWc+WQ4NnKWlTrvf3doP+EBOyAbnmFH/ay9Q=="],
 
