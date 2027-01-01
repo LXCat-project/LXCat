@@ -22,7 +22,7 @@
     "@citation-js/plugin-bibtex": "^0.9.0",
     "@citation-js/plugin-csl": "^0.9.0",
     "@citation-js/plugin-doi": "^0.9.0",
-    "@citation-js/plugin-ris": "^0.9.0",
+    "@citation-js/plugin-ris": "^0.9.1",
     "@lxcat/converter": "workspace:^",
     "@lxcat/database": "workspace:^",
     "@lxcat/schema": "workspace:^",
