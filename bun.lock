@@ -14,7 +14,7 @@
       "dependencies": {
         "@citation-js/core": "^0.9.0",
         "@citation-js/plugin-bibtex": "^0.9.1",
-        "@citation-js/plugin-csl": "^0.9.0",
+        "@citation-js/plugin-csl": "^0.9.1",
         "@citation-js/plugin-doi": "^0.9.0",
         "@citation-js/plugin-ris": "^0.9.1",
         "@lxcat/converter": "workspace:^",
@@ -216,7 +216,7 @@
 
     "@citation-js/plugin-bibtex": ["@citation-js/plugin-bibtex@0.9.1", "", { "dependencies": { "@citation-js/date": "^0.5.0", "@citation-js/name": "^0.4.2", "moo": "^0.5.1" }, "peerDependencies": { "@citation-js/core": "^0.9.0" } }, "sha512-tSVfwT1uTD/9iAVv9O6i5vsn3RYdWlcM0ug0HuYVoeJv3Ii8poVHcZQaORW+f+wucZOmqQKovRbFaS8j/TAqgg=="],
 
-    "@citation-js/plugin-csl": ["@citation-js/plugin-csl@0.9.0", "", { "dependencies": { "@citation-js/date": "^0.5.0", "citeproc": "^2.4.6" }, "peerDependencies": { "@citation-js/core": "^0.9.0" } }, "sha512-P0uxGr/rE9LaT5mY0T+Xh6JqDc+rdA7U3HDR/tLkiJ1ITRszQVhV9wBaOLc7vwCD+vuwh+m0Bha13hlgZEB7Ng=="],
+    "@citation-js/plugin-csl": ["@citation-js/plugin-csl@0.9.1", "", { "dependencies": { "@citation-js/date": "^0.5.0", "citeproc": "^2.4.6" }, "peerDependencies": { "@citation-js/core": "^0.9.0" } }, "sha512-NPGSMdhNzqlU4eZ50FkEQU2so6dQPVyRnx1VtwpA/NFwCL9WKLdz2elMRIvsNjYEUpBoiAEKUNTEUXN9myeXXw=="],
 
     "@citation-js/plugin-doi": ["@citation-js/plugin-doi@0.9.0", "", { "dependencies": { "@citation-js/date": "^0.5.0" }, "peerDependencies": { "@citation-js/core": "^0.9.0" } }, "sha512-X82nWiv9G6BTQN0oo1lpzaVa1MKKr8nkJNvcNrWBz0unRJ303CoDf8KHvzKjHjd6gJFe/XiM9em+eAHYyneBjQ=="],
 
